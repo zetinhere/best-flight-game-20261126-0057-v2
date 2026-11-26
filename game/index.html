@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Storm Slalom — Tempest Strait</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #070a18; }
+  #game, #game canvas { width: 100%; height: 100%; display: block; }
+  #hud { position: fixed; inset: 0; pointer-events: none; font-family: "Segoe UI", system-ui, sans-serif; color: #e8f2ff; }
+  .hidden { display: none !important; }
+  .hud-top { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); display: flex; gap: 10px; }
+  .hud-box { background: rgba(8, 14, 32, 0.72); border: 1px solid rgba(55, 255, 158, 0.45); border-radius: 8px; padding: 8px 14px; text-align: center; min-width: 92px; }
+  .hud-box .hud-label { display: block; font-size: 10px; letter-spacing: 2px; color: #8fb8dd; }
+  .hud-box span:nth-child(2) { font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .hud-unit { font-size: 11px; color: #8fb8dd; margin-left: 3px; }
+  .hud-box.timer.urgent { border-color: #ff4444; }
+  .hud-box.timer.urgent span:nth-child(2) { color: #ff6666; }
+  .hud-left { position: absolute; left: 16px; bottom: 16px; display: flex; flex-direction: column; gap: 10px; }
+  #attitude { background: rgba(8, 14, 32, 0.72); border: 1px solid rgba(55, 255, 158, 0.45); border-radius: 50%; }
+  .hud-box.fuel { min-width: 150px; text-align: left; }
+  .fuel-bar { height: 10px; background: #12203a; border-radius: 5px; margin: 6px 0 4px; overflow: hidden; }
+  #fuel-fill { height: 100%; width: 100%; background: #37ff9e; border-radius: 5px; }
+  #fuel-fill.low { background: #ff4444; }
+  #hud-warn { color: #ffd76a; font-weight: 700; font-size: 14px; text-shadow: 0 0 8px #000; min-height: 20px; }
+  .hud-right { position: absolute; right: 16px; top: 16px; text-align: right; display: flex; flex-direction: column; gap: 8px; }
+  #hud-next, #hud-gust { background: rgba(8, 14, 32, 0.72); border: 1px solid rgba(55, 230, 255, 0.45); border-radius: 8px; padding: 8px 12px; font-size: 14px; font-weight: 600; }
+  #compass { display: flex; gap: 10px; justify-content: flex-end; font-size: 12px; background: rgba(8, 14, 32, 0.72); border: 1px solid rgba(55, 255, 158, 0.35); border-radius: 8px; padding: 6px 10px; }
+  #compass .tick { color: #8fb8dd; }
+  #compass .tick-now { color: #ffd76a; font-weight: 800; }
+  #hud-message { position: absolute; top: 22%; left: 50%; transform: translateX(-50%); font-size: 26px; font-weight: 800; color: #ffd76a; text-shadow: 0 2px 12px #000; letter-spacing: 1px; }
+  #hud-title { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; background: rgba(4, 6, 16, 0.45); text-align: center; }
+  #hud-title h1 { font-size: 64px; letter-spacing: 8px; color: #fff; text-shadow: 0 0 24px #37e6ff, 0 2px 8px #000; }
+  #hud-title p { font-size: 18px; margin-top: 10px; color: #cfe4ff; text-shadow: 0 1px 6px #000; }
+  #hud-title .controls { font-size: 15px; color: #9fd8ff; margin-top: 22px; line-height: 1.7; }
+  #hud-title .brief { font-size: 15px; color: #e8f2ff; margin-top: 14px; line-height: 1.6; }
+  #hud-title .start { font-size: 20px; font-weight: 800; color: #37ff9e; margin-top: 26px; animation: pulse 1.4s infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+  #hud-end { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; background: rgba(4, 6, 16, 0.6); text-align: center; }
+  #hud-end h1 { font-size: 52px; letter-spacing: 4px; color: #ffd76a; text-shadow: 0 0 24px #ff6a1f, 0 2px 8px #000; }
+  #hud-end p { font-size: 18px; margin-top: 12px; color: #e8f2ff; line-height: 1.7; }
+  #hud-end .start { font-size: 18px; font-weight: 800; color: #37ff9e; margin-top: 22px; }
+</style>
+</head>
+<body>
+<div id="game"></div>
+<div id="hud"></div>
+<script src="./vendor/three.min.js"></script>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
